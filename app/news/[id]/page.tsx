@@ -1,6 +1,7 @@
 
 import { DUMMY_NEWS } from "@/dummy-news";
 import { notFound } from "next/navigation";
+import Link from 'next/link';
 
 async function NewsDetails({
   params,
@@ -15,7 +16,9 @@ async function NewsDetails({
   return (
     <article className="news-article">
       <header>
-        <img src={`/images/news/${news?.image}`} alt={news?.title} />
+        <Link href={`/news/${news.slug}/image`}>
+          <img src={`/images/news/${news?.image}`} alt={news?.title} />
+        </Link>
         <h1>Info {news?.title}</h1>
         <time dateTime={news?.date}>{news?.date}</time>
       </header>
