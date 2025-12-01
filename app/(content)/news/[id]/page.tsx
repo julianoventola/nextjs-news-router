@@ -1,7 +1,8 @@
 
-import { DUMMY_NEWS } from "@/dummy-news";
+// import { DUMMY_NEWS } from "@/dummy-news";
 import { notFound } from "next/navigation";
 import Link from 'next/link';
+import { getNewsItem } from "@/libs/news";
 
 async function NewsDetails({
   params,
@@ -9,10 +10,11 @@ async function NewsDetails({
   params: Promise<{ id: string }>
 }) {
   const { id } = await params
-  const news = DUMMY_NEWS.find((news) => news.slug == id)
+  const news = await getNewsItem(id)
   if (!news) {
     notFound()
   }
+
   return (
     <article className="news-article">
       <header>

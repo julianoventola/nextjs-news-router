@@ -1,8 +1,8 @@
 import NewsList from "@/components/news/news-list";
-import { getLatestNews } from "@/libs/dummy-helper";
+import { getLatestNews } from "@/libs/news";
 
-function DefaultLatest() {
-  const latestNews = getLatestNews()
+async function DefaultLatest() {
+  const latestNews = await getLatestNews()
   return (
     <>
       <h2> Latest Page</h2>
